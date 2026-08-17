@@ -1,0 +1,18 @@
+# Local Codex resources
+codex-skills/
+.codex/
+.agents/
+
+# UI verification screenshots
+*-desktop.png
+*-mobile.png
+css-check-*.png
+navbar-*.png
+smooth-*.png
+typography-*.png
+playstore-banner-check.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

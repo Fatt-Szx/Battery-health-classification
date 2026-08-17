@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Informasi fitur dan hasil prediksi sistem klasifikasi kesehatan baterai." />
+    <title>Tentang Sistem - Battery Health Classification</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    
+  </head>
+  <body class="about-page">
+    <header>
+      <div class="shell topbar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="battery-charging"></i></span><span>Battery Health Classification</span></a>
+        <nav aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html"><i data-lucide="house"></i>Beranda</a>
+          <a class="nav-link active" href="about.html" aria-current="page"><i data-lucide="circle-help"></i>Tentang</a>
+          <a class="nav-link" href="workflow.html"><i data-lucide="workflow"></i>Cara Kerja</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="shell" id="fitur-sistem" aria-labelledby="feature-heading">
+        <div class="page-heading"><span class="eyebrow"><i data-lucide="badge-info"></i>Panduan Parameter Baterai</span><h1 id="feature-heading">Fitur Sistem</h1><p>Pahami setiap parameter yang digunakan sistem agar data pengukuran yang dimasukkan akurat dan hasil klasifikasi lebih dapat diandalkan.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card cycle"><div class="feature-content"><div class="feature-title"><span class="feature-icon"><i data-lucide="refresh-cw"></i></span><h3>Cycle<br />(Siklus Penggunaan)</h3></div><p class="feature-description">Jumlah siklus pengisian penuh yang telah dilalui baterai sejak pertama digunakan.</p><p class="how-title">Cara Mendapatkan:</p><ul class="steps"><li>Periksa menu kesehatan baterai perangkat.</li><li>Gunakan aplikasi diagnostik baterai.</li><li>Catat satu siklus untuk akumulasi penggunaan 100%.</li></ul></div><div class="feature-visual"><div class="cycle-visual"><i data-lucide="refresh-cw"></i></div></div></article>
+          <article class="feature-card voltage"><div class="feature-content"><div class="feature-title"><span class="feature-icon"><i data-lucide="zap"></i></span><h3>Voltage<br />(Tegangan)</h3></div><p class="feature-description">Nilai tegangan listrik baterai saat pengukuran yang dinyatakan dalam Volt.</p><p class="how-title">Cara Mendapatkan:</p><ul class="steps"><li>Buka aplikasi Ampere pada perangkat.</li><li>Diamkan pembacaan hingga stabil.</li><li>Catat nilai Voltage dalam satuan Volt.</li></ul></div><div class="feature-visual"><div class="phone"><div class="phone-screen"><span class="phone-app">Ampere</span><i data-lucide="zap"></i><span class="phone-label">Voltage</span><strong class="phone-value">3.82 V</strong></div></div></div></article>
+          <article class="feature-card temperature"><div class="feature-content"><div class="feature-title"><span class="feature-icon"><i data-lucide="thermometer"></i></span><h3>Temperature<br />(Suhu)</h3></div><p class="feature-description">Temperatur baterai ketika pengukuran dilakukan, dinyatakan dalam derajat Celsius.</p><p class="how-title">Cara Mendapatkan:</p><ul class="steps"><li>Hindari pengukuran saat perangkat baru diisi.</li><li>Buka informasi suhu pada aplikasi Ampere.</li><li>Catat suhu setelah nilai stabil.</li></ul></div><div class="feature-visual"><div class="phone"><div class="phone-screen"><span class="phone-app">Ampere</span><i data-lucide="thermometer"></i><span class="phone-label">Temperature</span><strong class="phone-value">28.6 &deg;C</strong></div></div></div></article>
+          <article class="feature-card capacity"><div class="feature-content"><div class="feature-title"><span class="feature-icon"><i data-lucide="battery-medium"></i></span><h3>Capacity<br />(Kapasitas)</h3></div><p class="feature-description">Kemampuan baterai menyimpan energi listrik yang menjadi dasar estimasi State of Health.</p><p class="how-title">Cara Mendapatkan:</p><ul class="steps"><li>Lihat estimated capacity pada aplikasi.</li><li>Bandingkan dengan kapasitas desain pabrik.</li><li>Konversikan mAh ke Ah sebelum prediksi.</li></ul></div><div class="feature-visual"><div class="phone"><div class="phone-screen"><span class="phone-app">Ampere</span><i data-lucide="battery-medium"></i><span class="phone-label">Capacity</span><strong class="phone-value">3500 mAh</strong></div></div></div></article>
+        </div>
+      </section>
+
+      <section class="prediction-section" aria-labelledby="prediction-heading">
+        <div class="shell"><div class="section-heading"><h2 id="prediction-heading">Tentang Hasil Prediksi</h2><p class="section-copy">Sistem menggunakan model Extreme Learning Machine (ELM) untuk mengolah parameter baterai dan mengelompokkan kondisinya berdasarkan nilai State of Health (SoH).</p></div>
+          <div class="status-grid">
+            <article class="status-card"><span class="status-icon"><i data-lucide="heart-pulse"></i></span><h3>Healthy (Sehat)</h3><p class="status-range">SoH &ge; 70%</p><p class="status-description">Baterai masih memiliki kapasitas dan performa yang baik untuk penggunaan normal.</p></article>
+            <article class="status-card degraded"><span class="status-icon"><i data-lucide="battery-low"></i></span><h3>Degraded (Menurun)</h3><p class="status-range">30% &le; SoH &lt; 70%</p><p class="status-description">Kemampuan baterai mulai menurun dan durasi penggunaan menjadi lebih singkat.</p></article>
+            <article class="status-card critical"><span class="status-icon"><i data-lucide="triangle-alert"></i></span><h3>Critical (Kritis)</h3><p class="status-range">SoH &lt; 30%</p><p class="status-description">Kondisi baterai sudah kritis dan disarankan untuk segera diperiksa atau diganti.</p></article>
+          </div>
+          <aside class="app-banner" aria-label="Informasi aplikasi Ampere"><div class="app-info"><span class="info-icon"><i data-lucide="info"></i></span><div><h3>Aplikasi Pengukuran Contoh: Ampere</h3><p>Ampere dapat membantu membaca tegangan, suhu, arus, dan estimasi kapasitas baterai langsung dari perangkat Android.</p></div></div><a class="play-badge" href="https://play.google.com/store/search?q=Ampere&amp;c=apps" target="_blank" rel="noopener noreferrer" aria-label="Temukan aplikasi Ampere di Google Play"><img class="play-store-icon" src="google-play.svg" alt="" /><span class="badge-copy"><small>Temukan di</small><strong>Google Play</strong></span></a></aside>
+        </div>
+      </section>
+    </main>
+    <footer><div class="shell footer-inner">&copy; Tugas Akhir Alqodri Nurhafiz</div></footer>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
+        const header = document.querySelector('header');
+        let lastScrollY = window.scrollY;
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          window.requestAnimationFrame(() => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY < 80) header.classList.remove('nav-hidden');
+            else if (currentScrollY - lastScrollY > 8) header.classList.add('nav-hidden');
+            else if (lastScrollY - currentScrollY > 8) header.classList.remove('nav-hidden');
+            if (Math.abs(currentScrollY - lastScrollY) > 8) lastScrollY = currentScrollY;
+            scrollTicking = false;
+          });
+        }, { passive: true });
+      });
+    </script>
+  </body>
+</html>

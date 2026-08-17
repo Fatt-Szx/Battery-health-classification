@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Alur kerja website Battery Health Classification." />
+    <title>Cara Kerja Website - Battery Health Classification</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    
+  </head>
+  <body class="workflow-page">
+    <header>
+      <div class="shell topbar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="battery-charging"></i></span><span>Battery Health Classification</span></a>
+        <nav aria-label="Navigasi utama">
+          <a class="nav-link" href="index.html"><i data-lucide="house"></i>Beranda</a>
+          <a class="nav-link" href="about.html"><i data-lucide="circle-help"></i>Tentang</a>
+          <a class="nav-link active" href="workflow.html" aria-current="page"><i data-lucide="workflow"></i>Cara Kerja</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy"><span class="eyebrow"><i data-lucide="route"></i>Panduan Alur Sistem</span><h1 id="page-title">Cara Kerja Website</h1><p>Website ini memungkinkan Anda memasukkan data parameter baterai, memprosesnya menggunakan model Extreme Learning Machine (ELM), lalu menampilkan hasil klasifikasi kondisi baterai secara ringkas dan terukur.</p></div>
+        <div class="scene" aria-label="Ilustrasi dashboard analitik dan baterai"><div class="monitor-wrap"><div class="monitor"><div class="monitor-screen"><div class="screen-top"><span class="screen-title">Battery Analytics</span><span>LIVE</span></div><div class="screen-layout"><div class="screen-chart"><span class="chart-label">Health overview</span><div class="line-chart"></div></div><div class="screen-metrics"><div class="screen-metric"><small>Healthy</small><strong>86.42%</strong></div><div class="screen-metric"><small>Confidence</small><strong>93.27%</strong></div></div></div></div></div><div class="monitor-stand"></div><div class="monitor-base"></div></div><div class="battery"><span class="battery-bolt"><i data-lucide="zap"></i></span></div></div>
+      </section>
+
+      <section class="steps-section" aria-labelledby="steps-heading"><h2 id="steps-heading">Alur Penggunaan Sistem</h2><p class="section-copy">Ikuti lima langkah sederhana berikut untuk mendapatkan klasifikasi kesehatan baterai.</p>
+        <div class="steps-flow">
+          <article class="step home"><span class="step-number">1</span><span class="step-icon"><i data-lucide="house"></i></span><h3>Buka Website</h3><p>Akses halaman utama sistem melalui browser. Anda akan melihat ringkasan informasi sistem pada dashboard.</p></article>
+          <article class="step database"><span class="step-number">2</span><span class="step-icon"><i data-lucide="database"></i></span><h3>Lihat Informasi</h3><p>Gunakan menu-menu website untuk melihat informasi seperti Tentang, Dataset, dan Cara Kerja sistem.</p></article>
+          <article class="step input"><span class="step-number">3</span><span class="step-icon"><i data-lucide="pencil"></i></span><h3>Masukkan Data</h3><p>Buka menu Prediksi dan masukkan nilai parameter baterai: Cycle, Voltage (V), Temperature (&deg;C), dan Capacity (Ah).</p></article>
+          <article class="step process"><span class="step-number">4</span><span class="step-icon"><i data-lucide="play"></i></span><h3>Proses Prediksi</h3><p>Klik tombol &quot;Prediksi Kondisi&quot;. Sistem akan memproses data Anda menggunakan model ELM yang telah dilatih.</p></article>
+          <article class="step result"><span class="step-number">5</span><span class="step-icon"><i data-lucide="badge-check"></i></span><h3>Lihat Hasil</h3><p>Hasil klasifikasi kondisi baterai akan ditampilkan beserta nilai State of Health (SoH) dan tingkat keyakinan (confidence).</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><div class="shell footer-inner">&copy; Tugas Akhir Alqodri Nurhafiz</div></footer>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
+        const header = document.querySelector('header');
+        let lastScrollY = window.scrollY;
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          window.requestAnimationFrame(() => {
+            const currentScrollY = window.scrollY;
+            if (currentScrollY < 80) header.classList.remove('nav-hidden');
+            else if (currentScrollY - lastScrollY > 8) header.classList.add('nav-hidden');
+            else if (lastScrollY - currentScrollY > 8) header.classList.remove('nav-hidden');
+            if (Math.abs(currentScrollY - lastScrollY) > 8) lastScrollY = currentScrollY;
+            scrollTicking = false;
+          });
+        }, { passive: true });
+      });
+    </script>
+  </body>
+</html>
