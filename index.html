@@ -3,82 +3,139 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dashboard klasifikasi kesehatan baterai lithium-ion." />
-    <title>Battery Health Classification</title>
+    <meta name="description" content="Dashboard Sistem Klasifikasi Kesehatan Baterai Litium-Ion menggunakan Machine Learning berbasis Extreme Learning Machine (ELM)." />
+    <title>Beranda - Battery Health Classification</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://unpkg.com/lucide@latest" defer></script>
-    
   </head>
   <body class="home-page">
     <header>
       <div class="shell topbar">
-        <a class="brand" href="#beranda" aria-label="Battery Health Classification, beranda">
+        <a class="brand" href="index.html">
           <span class="brand-mark"><i data-lucide="battery-charging"></i></span>
           <span>Battery Health Classification</span>
         </a>
         <nav aria-label="Navigasi utama">
-          <a class="nav-link active" href="#beranda" aria-current="page"><i data-lucide="house"></i>Beranda</a>
+          <a class="nav-link active" href="index.html" aria-current="page"><i data-lucide="house"></i>Beranda</a>
           <a class="nav-link" href="about.html"><i data-lucide="circle-help"></i>Tentang</a>
           <a class="nav-link" href="workflow.html"><i data-lucide="workflow"></i>Cara Kerja</a>
         </nav>
       </div>
     </header>
 
-    <main class="shell" id="beranda">
-      <section aria-labelledby="page-title">
-        <div class="eyebrow"><i data-lucide="shield-check"></i>Sistem Klasifikasi Kesehatan Baterai</div>
-        <h1 id="page-title">Klasifikasi Kondisi Baterai Lithium-Ion</h1>
-        <p class="intro">Analisis kondisi baterai secara terukur berdasarkan Cycle, Voltage, Temperature, dan Capacity untuk mengklasifikasikan status baterai ke dalam kategori Healthy, Degraded, atau Critical.</p>
-        <a class="primary-button" href="predict.html"><i data-lucide="zap"></i>Mulai Prediksi</a>
-      </section>
-
-      <section class="analytics" aria-label="Ringkasan klasifikasi baterai">
-        <article class="card">
-          <div class="card-header"><h2 class="card-title">Ringkasan Klasifikasi</h2><span class="card-note">Data terkini</span></div>
-          <div class="metric-grid">
-            <div class="metric healthy"><div class="metric-top"><span class="metric-label">Healthy</span><span class="metric-icon"><i data-lucide="heart-pulse"></i></span></div><div class="metric-number">56</div><div class="metric-percent">43.75%</div></div>
-            <div class="metric degraded"><div class="metric-top"><span class="metric-label">Degraded</span><span class="metric-icon"><i data-lucide="battery-medium"></i></span></div><div class="metric-number">49</div><div class="metric-percent">38.28%</div></div>
-            <div class="metric critical"><div class="metric-top"><span class="metric-label">Critical</span><span class="metric-icon"><i data-lucide="triangle-alert"></i></span></div><div class="metric-number">23</div><div class="metric-percent">17.97%</div></div>
+    <main class="shell home-main-layout">
+      <!-- Kolom Kiri: Headline, Mockup Visual, & Ribbon -->
+      <section class="home-left-col">
+        <h1 class="headline-large">CEK KESEHATAN BATERAI LITIUM-ION ANDA</h1>
+        
+        <!-- Ruang Visual Mockup Laptop & Smartphone -->
+        <div class="mockup-container">
+          <!-- Mockup Laptop (Desktop View) -->
+          <div class="mockup-laptop">
+            <div class="laptop-screen">
+              <img src="dashboard-desktop.png" alt="Tampilan Antarmuka Dashboard Desktop" class="mockup-img-desktop" />
+            </div>
+            <div class="laptop-base"></div>
           </div>
-        </article>
-        <article class="card">
-          <div class="card-header"><h2 class="card-title">Distribusi Kondisi Baterai SoH</h2><span class="card-note">128 data baterai</span></div>
-          <div class="distribution">
-            <div class="donut-wrap"><div class="donut" role="img" aria-label="Healthy 43.75 persen, Degraded 38.28 persen, Critical 17.97 persen"></div></div>
-            <div class="legend" aria-label="Legenda distribusi">
-              <div class="legend-item"><span class="dot blue"></span><strong>Healthy</strong><span>43.75%</span></div>
-              <div class="legend-item"><span class="dot orange"></span><strong>Degraded</strong><span>38.28%</span></div>
-              <div class="legend-item"><span class="dot red"></span><strong>Critical</strong><span>17.97%</span></div>
+          
+          <!-- Mockup Smartphone (Mobile View) -->
+          <div class="mockup-phone">
+            <div class="phone-screen">
+              <img src="dashboard-mobile.png" alt="Tampilan Antarmuka Dashboard Mobile" class="mockup-img-mobile" />
             </div>
           </div>
-        </article>
+        </div>
+        
+        <!-- Pita/Ribbon Kuning & Deskripsi ML -->
+        <div class="yellow-ribbon-wrapper">
+          <div class="yellow-ribbon">
+            <span class="ribbon-title">Baterai Aman, Aktivitas Nyaman. ⚡</span>
+          </div>
+          <p class="ribbon-description">
+            Sistem klasifikasi ini ditenagai oleh teknologi Machine Learning canggih untuk memberikan hasil pengujian status kesehatan baterai secara instan, aman, dan akurat demi kenyamanan aktivitas harian Anda.
+          </p>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Kartu Informasi -->
+      <section class="home-right-col">
+        <div class="info-card-large">
+          <h2 class="card-heading-black">Selamat datang di beranda kesehatan baterai Litium-Ion</h2>
+          
+          <div class="card-content-body">
+            <p class="intro-paragraph">
+              Pantau kondisi baterai Anda dengan menganalisis 4 parameter utama secara real-time:
+            </p>
+            
+            <ul class="parameter-features" aria-label="Daftar Parameter Analisis">
+              <li>
+                <div class="feature-icon-bullet"><i data-lucide="refresh-cw"></i></div>
+                <div class="feature-text-wrap">
+                  <strong>Cycle (Siklus)</strong>
+                  <span>Berapa kali baterai telah melalui siklus pengisian dan pengosongan daya penuh.</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon-bullet"><i data-lucide="zap"></i></div>
+                <div class="feature-text-wrap">
+                  <strong>Voltage (Tegangan)</strong>
+                  <span>Tegangan operasional baterai yang diukur dalam satuan Volt.</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon-bullet"><i data-lucide="thermometer"></i></div>
+                <div class="feature-text-wrap">
+                  <strong>Temperature (Suhu)</strong>
+                  <span>Suhu operasional baterai saat diuji dalam satuan derajat Celcius.</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon-bullet"><i data-lucide="battery"></i></div>
+                <div class="feature-text-wrap">
+                  <strong>Capacity (Kapasitas)</strong>
+                  <span>Kapasitas penyimpanan energi aktual yang tersisa pada sel baterai.</span>
+                </div>
+              </li>
+            </ul>
+
+            <p class="status-paragraph">
+              Berdasarkan hasil analisis, kondisi kesehatan baterai dikelompokkan ke dalam tiga tingkat status klasifikasi:
+            </p>
+            
+            <div class="status-groups" aria-label="Tingkatan Status Baterai">
+              <div class="status-badge-item status-healthy">
+                <span class="badge-dot"></span>
+                <strong>Healthy</strong>
+                <span class="badge-desc">Kondisi sel baterai optimal dan prima</span>
+              </div>
+              <div class="status-badge-item status-degraded">
+                <span class="badge-dot"></span>
+                <strong>Degraded</strong>
+                <span class="badge-desc">Terjadi penurunan kesehatan/daya simpan</span>
+              </div>
+              <div class="status-badge-item status-critical">
+                <span class="badge-dot"></span>
+                <strong>Critical</strong>
+                <span class="badge-desc">Kondisi kritis, disarankan segera diganti</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-action">
+            <a href="predict.html" id="btn-mulai-prediksi" class="capsule-btn-orange">MULAI PREDIKSI</a>
+          </div>
+        </div>
       </section>
     </main>
-    <footer id="cara-kerja"><div class="shell footer-inner">&copy; Tugas Akhir Alqodri Nurhafiz</div></footer>
+
+    <footer>
+      <div class="shell footer-inner">&copy; Tugas Akhir Alqodri Nurhafiz</div>
+    </footer>
+
     <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        lucide.createIcons({ attrs: { 'stroke-width': 1.9 } });
-        const header = document.querySelector('header');
-        let lastScrollY = window.scrollY;
-        let scrollTicking = false;
-        window.addEventListener('scroll', () => {
-          if (scrollTicking) return;
-          scrollTicking = true;
-          window.requestAnimationFrame(() => {
-            const currentScrollY = window.scrollY;
-            if (currentScrollY < 80) header.classList.remove('nav-hidden');
-            else if (currentScrollY - lastScrollY > 8) header.classList.add('nav-hidden');
-            else if (lastScrollY - currentScrollY > 8) header.classList.remove('nav-hidden');
-            if (Math.abs(currentScrollY - lastScrollY) > 8) lastScrollY = currentScrollY;
-            scrollTicking = false;
-          });
-        }, { passive: true });
-        document.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => {
-          document.querySelectorAll('.nav-link').forEach((item) => { item.classList.remove('active'); item.removeAttribute('aria-current'); });
-          link.classList.add('active'); link.setAttribute('aria-current', 'page');
-        }));
-      });
+      window.addEventListener('DOMContentLoaded', () => window.lucide && lucide.createIcons());
     </script>
   </body>
 </html>
+<script>window.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('header'),l=scrollY,t=false;window.addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){var c=scrollY;if(c<80)h.classList.remove('nav-hidden');else if(c-l>8)h.classList.add('nav-hidden');else if(l-c>8)h.classList.remove('nav-hidden');if(Math.abs(c-l)>8)l=c;t=false})})});</script>

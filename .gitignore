@@ -16,3 +16,5 @@ playstore-banner-check.png
 .DS_Store
 Thumbs.db
 .vscode/
+node_modules/
+__pycache__/
