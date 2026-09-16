@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login administrator Battery Health Classification." />
+    <title>Login Admin — Battery Health</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="admin-login.js" defer></script>
+  </head>
+  <body class="admin-login-page">
+    <main class="login-shell">
+      <section class="login-context" aria-labelledby="context-title">
+        <a class="admin-brand admin-brand-light" href="index.html">
+          <span class="admin-brand-mark"><i data-lucide="battery-charging"></i></span>
+          <span>Battery Health</span>
+        </a>
+        <div class="login-context-copy">
+          <p class="admin-eyebrow">CONTROL ROOM</p>
+          <h1 id="context-title">Pantau kualitas data dan keputusan model.</h1>
+          <p>Ruang kerja privat untuk melihat aktivitas prediksi, input OOD, batas model, dan inventaris dataset.</p>
+        </div>
+        <ul class="login-feature-list" aria-label="Fitur keamanan admin">
+          <li><i data-lucide="shield-check"></i><span><strong>Sesi terbatas</strong>Cookie HttpOnly dengan masa aktif delapan jam.</span></li>
+          <li><i data-lucide="scan-search"></i><span><strong>Data aktual</strong>Ringkasan dibaca langsung dari proses server.</span></li>
+          <li><i data-lucide="fingerprint"></i><span><strong>Tanpa kredensial bawaan</strong>Akun admin wajib diatur melalui environment.</span></li>
+        </ul>
+        <p class="login-context-foot">ELM OPERATIONS / ADMIN ACCESS</p>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="login-card-heading">
+            <span class="login-icon"><i data-lucide="lock-keyhole"></i></span>
+            <div>
+              <p class="admin-kicker">Akses terbatas</p>
+              <h2 id="login-title">Masuk ke admin panel</h2>
+            </div>
+          </div>
+          <p class="login-intro">Gunakan kredensial yang dikonfigurasi pada server.</p>
+
+          <form id="admin-login-form" novalidate>
+            <div class="admin-field">
+              <label for="username">Username admin</label>
+              <div class="admin-input-wrap">
+                <i data-lucide="user-round"></i>
+                <input id="username" name="username" type="text" autocomplete="username" required />
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="password">Password</label>
+              <div class="admin-input-wrap">
+                <i data-lucide="key-round"></i>
+                <input id="password" name="password" type="password" autocomplete="current-password" required />
+                <button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+            <p class="login-message" id="login-message" role="alert" aria-live="polite"></p>
+            <button class="admin-primary-button login-submit" type="submit">
+              <i data-lucide="log-in"></i><span>Masuk ke Dashboard</span>
+            </button>
+          </form>
+          <a class="back-to-site" href="index.html"><i data-lucide="arrow-left"></i>Kembali ke website</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

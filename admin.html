@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard administrator Battery Health Classification." />
+    <title>Admin Panel — Battery Health</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <a class="skip-link" href="#admin-content">Lewati ke konten utama</a>
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-head">
+          <a class="admin-brand admin-brand-light" href="admin.html">
+            <span class="admin-brand-mark"><i data-lucide="battery-charging"></i></span>
+            <span>Battery Health</span>
+          </a>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup navigasi">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <p class="sidebar-label">OPERATIONS</p>
+        <nav class="admin-nav" aria-label="Navigasi admin">
+          <a class="active" href="#overview" data-page-link="overview"><i data-lucide="layout-dashboard"></i><span>Ringkasan</span></a>
+          <a href="#activity" data-page-link="activity"><i data-lucide="activity"></i><span>Aktivitas</span></a>
+          <a href="#installations" data-page-link="installations"><i data-lucide="monitor-smartphone"></i><span>Instalasi</span></a>
+          <a href="#account" data-page-link="account"><i data-lucide="circle-user-round"></i><span>Akun</span></a>
+          <a href="#guide" data-page-link="guide"><i data-lucide="book-open-check"></i><span>Panduan</span></a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-system">
+          <span class="system-pulse" aria-hidden="true"></span>
+          <div><strong>Express server</strong><span id="sidebar-server-status">Memeriksa status...</span></div>
+        </div>
+        <a class="sidebar-public-link" href="index.html"><i data-lucide="external-link"></i>Lihat website publik</a>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <section class="admin-workspace">
+        <header class="admin-topbar">
+          <div class="topbar-title">
+            <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+              <i data-lucide="menu"></i>
+            </button>
+            <div><p>ADMIN PANEL</p><strong id="topbar-page-title">Ringkasan</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <span class="last-updated" id="last-updated">Belum diperbarui</span>
+            <button class="admin-icon-button" id="refresh-dashboard" type="button" title="Perbarui dashboard" aria-label="Perbarui dashboard">
+              <i data-lucide="refresh-cw"></i>
+            </button>
+            <div class="admin-identity"><span class="admin-avatar" id="admin-avatar">AD</span><div><strong id="admin-username">Admin</strong><span>Administrator</span></div></div>
+            <button class="logout-button" id="admin-logout" type="button"><i data-lucide="log-out"></i><span>Keluar</span></button>
+          </div>
+        </header>
+
+        <main class="admin-content" id="admin-content">
+          <section class="admin-page-heading" id="overview" data-page="overview">
+            <div>
+              <p class="admin-eyebrow">SYSTEM OVERVIEW</p>
+              <h1>Ringkasan operasional</h1>
+              <p>Pantau kualitas input dan hasil klasifikasi selama sesi server berjalan.</p>
+            </div>
+            <span class="live-badge"><span></span>Data langsung</span>
+          </section>
+
+          <div class="admin-notice" id="database-notice" role="status" data-page="overview">
+            <i data-lucide="database-zap"></i>
+            <div><strong id="database-title">Memeriksa koneksi database</strong><span id="database-copy">Menunggu respons server.</span></div>
+          </div>
+
+          <section class="metric-strip" aria-label="Metrik utama" data-page="overview">
+            <article class="admin-metric">
+              <span class="metric-symbol blue"><i data-lucide="scan-line"></i></span>
+              <div><p>Total permintaan</p><strong id="metric-total">—</strong><span>Sesi server saat ini</span></div>
+            </article>
+            <article class="admin-metric">
+              <span class="metric-symbol green"><i data-lucide="circle-check-big"></i></span>
+              <div><p>Prediksi berhasil</p><strong id="metric-success">—</strong><span id="metric-success-rate">— dari seluruh input</span></div>
+            </article>
+            <article class="admin-metric">
+              <span class="metric-symbol amber"><i data-lucide="triangle-alert"></i></span>
+              <div><p>Input OOD</p><strong id="metric-ood">—</strong><span id="metric-ood-rate">— dari seluruh input</span></div>
+            </article>
+          </section>
+
+          <section class="admin-grid admin-grid-primary" data-page="overview">
+            <article class="admin-card distribution-card">
+              <div class="admin-card-head">
+                <div><p class="admin-kicker">HASIL VALID</p><h2>Distribusi klasifikasi</h2></div>
+                <span class="quiet-badge">Sesi berjalan</span>
+              </div>
+              <div class="distribution-body">
+                <div class="admin-donut" id="admin-donut" role="img" aria-label="Belum ada prediksi berhasil">
+                  <div><strong id="donut-total">0</strong><span>valid</span></div>
+                </div>
+                <div class="distribution-legend">
+                  <div><span class="legend-mark healthy"></span><p><strong>Healthy</strong><span>Probabilitas dominan sehat</span></p><b id="healthy-count">0</b></div>
+                  <div><span class="legend-mark degraded"></span><p><strong>Degraded</strong><span>Probabilitas dominan menurun</span></p><b id="degraded-count">0</b></div>
+                  <div><span class="legend-mark invalid"></span><p><strong>Ditolak</strong><span>OOD atau input tidak valid</span></p><b id="rejected-count">0</b></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="admin-card system-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">RUNTIME</p><h2>Status sistem</h2></div></div>
+              <dl class="system-list">
+                <div><dt>Server API</dt><dd><span class="status-dot online"></span>Online</dd></div>
+                <div><dt>Model aktif</dt><dd id="system-model">—</dd></div>
+                <div><dt>Aktivasi</dt><dd id="system-activation">—</dd></div>
+                <div><dt>Hidden neuron</dt><dd id="system-neurons">—</dd></div>
+                <div><dt>Uptime</dt><dd id="system-uptime">—</dd></div>
+                <div><dt>Database</dt><dd id="system-database">—</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section class="admin-page-heading secondary-page-heading" id="activity" data-page="activity" hidden>
+            <div><p class="admin-eyebrow">AUDIT TRAIL</p><h1>Aktivitas prediksi</h1><p>Telusuri setiap input, status pemrosesan, dan hasil model yang tersimpan di MySQL.</p></div>
+            <span class="live-badge"><span></span>Riwayat tersimpan</span>
+          </section>
+
+          <section class="admin-card activity-card" data-page="activity" hidden>
+            <div class="admin-card-head table-card-head">
+              <div><p class="admin-kicker">AUDIT TRAIL</p><h2>Aktivitas prediksi terbaru</h2></div>
+              <label class="status-filter">Status
+                <select id="activity-filter">
+                  <option value="ALL">Semua</option>
+                  <option value="SUCCESS">Berhasil</option>
+                  <option value="OOD">OOD</option>
+                  <option value="INVALID">Tidak valid</option>
+                  <option value="ERROR">Error</option>
+                </select>
+              </label>
+              <label class="status-filter">Instalasi
+                <select id="installation-filter"><option value="ALL">Semua instalasi</option></select>
+              </label>
+            </div>
+            <div class="admin-table-wrap">
+              <table>
+                <thead><tr><th>Waktu</th><th>Status</th><th>ID instalasi</th><th>Cycle</th><th>Voltage</th><th>Temperature</th><th>Capacity</th><th>Hasil</th></tr></thead>
+                <tbody id="activity-table"><tr><td class="table-empty" colspan="8">Memuat aktivitas...</td></tr></tbody>
+              </table>
+            </div>
+            <p class="table-note">Aktivitas saat ini disimpan dalam memori dan akan dimulai ulang ketika server restart.</p>
+          </section>
+
+          <section class="admin-page-heading secondary-page-heading" id="guide" data-page="guide" hidden>
+            <div><p class="admin-eyebrow">PANDUAN PREDIKSI</p><h1>Panduan penggunaan</h1><p>Pahami batas input dan aturan penerimaan sebelum menjalankan prediksi baterai.</p></div>
+            <span class="quiet-badge">Panduan model aktif</span>
+          </section>
+
+          <section class="admin-grid guide-grid" data-page="guide" hidden>
+            <article class="admin-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">LANGKAH PENGGUNAAN</p><h2>Jalankan prediksi dengan benar</h2></div><a class="guide-link" href="predict.html">Buka prediksi <i data-lucide="arrow-up-right"></i></a></div>
+              <ol class="guide-steps">
+                <li><span>01</span><p><strong>Isi empat input</strong><small>Masukkan cycle, voltage, temperature, dan capacity sesuai pengukuran baterai.</small></p></li>
+                <li><span>02</span><p><strong>Gunakan nilai numerik</strong><small>Angka desimal dapat memakai titik atau koma, misalnya 3.60 atau 3,60.</small></p></li>
+                <li><span>03</span><p><strong>Kirim dan periksa hasil</strong><small>Hasil Healthy atau Degraded beserta probabilitas model akan dicatat pada riwayat.</small></p></li>
+                <li><span>04</span><p><strong>Tindak lanjuti OOD</strong><small>Jika input ditolak, periksa kembali satuan, sensor, dan rentang nilai di bawah.</small></p></li>
+              </ol>
+            </article>
+            <article class="admin-card guide-result-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">MEMBACA HASIL</p><h2>Arti klasifikasi</h2></div><span class="quiet-badge" id="model-class-count">2 kelas</span></div>
+              <div class="guide-result-list">
+                <div><span class="legend-mark healthy"></span><p><strong>Healthy</strong><small>Kelas dengan probabilitas sehat yang lebih tinggi menurut model.</small></p></div>
+                <div><span class="legend-mark degraded"></span><p><strong>Degraded</strong><small>Kelas dengan probabilitas menurun yang lebih tinggi menurut model.</small></p></div>
+                <div class="guide-note"><i data-lucide="info"></i><p><strong>Catatan penting</strong><small>Confidence adalah probabilitas kelas dari model, bukan nilai SoH atau kapasitas fisik baterai.</small></p></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-grid guide-reference-grid" data-page="guide" hidden>
+            <article class="admin-card bounds-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">REFERENSI INPUT</p><h2>Rentang input valid</h2></div><span class="quiet-badge" id="model-page-status">Model aktif</span></div>
+              <div class="bounds-list" id="bounds-list"><p class="panel-empty">Memuat batas model...</p></div>
+              <p class="reference-note"><i data-lucide="circle-check"></i> Nilai tepat pada batas minimum atau maksimum tetap dapat diproses.</p>
+            </article>
+            <article class="admin-card guide-help-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">SAAT INPUT DITOLAK</p><h2>Perbaiki sebelum mengulang</h2></div></div>
+              <div class="guide-help-list">
+                <p><i data-lucide="ruler"></i><span><strong>Periksa satuan</strong>Voltage dalam V, temperature dalam °C, dan capacity dalam Ah.</span></p>
+                <p><i data-lucide="scan-search"></i><span><strong>Periksa sumber data</strong>Pastikan pembacaan sensor dan cycle sesuai dengan kondisi pengukuran.</span></p>
+                <p><i data-lucide="rotate-ccw"></i><span><strong>Perbaiki lalu kirim ulang</strong>Input di luar rentang tidak diteruskan ke proses inferensi.</span></p>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-page-heading secondary-page-heading" id="installations" data-page="installations" hidden>
+            <div><p class="admin-eyebrow">ANONYMOUS INSTALLATIONS</p><h1>Riwayat instalasi</h1><p>Setiap kode mewakili satu instalasi browser anonim, bukan identitas atau hardware perangkat.</p></div>
+            <span class="quiet-badge" id="installation-page-status">Memuat instalasi</span>
+          </section>
+
+          <section class="admin-card dataset-card" data-page="installations" hidden>
+            <div class="admin-card-head"><div><p class="admin-kicker">DEVICE HISTORY</p><h2>Aktivitas per instalasi</h2></div><span class="quiet-badge">Cookie HttpOnly</span></div>
+            <div class="admin-table-wrap">
+              <table>
+                <thead><tr><th>ID instalasi anonim</th><th>Prediksi</th><th>Berhasil</th><th>OOD</th><th>Pertama terlihat</th><th>Terakhir terlihat</th></tr></thead>
+                <tbody id="installation-table"><tr><td class="table-empty" colspan="6">Memuat riwayat instalasi...</td></tr></tbody>
+              </table>
+            </div>
+            <p class="table-note">Menghapus cookie atau memakai browser lain akan menghasilkan instalasi baru.</p>
+          </section>
+
+          <section class="admin-page-heading secondary-page-heading" id="account" data-page="account" hidden>
+            <div><p class="admin-eyebrow">ADMIN ACCOUNT</p><h1>Akun</h1><p>Informasi sesi administrator yang sedang aktif pada panel ini.</p></div>
+            <span class="live-badge"><span></span>Sesi aktif</span>
+          </section>
+
+          <section class="admin-grid account-grid" data-page="account" hidden>
+            <article class="admin-card account-profile-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">PROFIL</p><h2>Administrator aktif</h2></div></div>
+              <div class="account-profile">
+                <span class="account-avatar" id="account-avatar">AD</span>
+                <div><strong id="account-name">Admin</strong><span>Administrator</span></div>
+              </div>
+              <dl class="account-details">
+                <div><dt>Status sesi</dt><dd><span class="status-dot online"></span>Aktif</dd></div>
+                <div><dt>Berakhir pada</dt><dd id="account-expires">Memuat...</dd></div>
+              </dl>
+            </article>
+            <article class="admin-card account-security-card">
+              <div class="admin-card-head"><div><p class="admin-kicker">KEAMANAN SESI</p><h2>Perlindungan yang aktif</h2></div></div>
+              <div class="account-security-list">
+                <p><i data-lucide="cookie"></i><span><strong>Cookie HttpOnly</strong>Sesi tidak dapat dibaca oleh JavaScript pada halaman.</span></p>
+                <p><i data-lucide="shield-check"></i><span><strong>SameSite Strict</strong>Cookie sesi dibatasi untuk membantu mencegah permintaan lintas situs.</span></p>
+                <p><i data-lucide="key-round"></i><span><strong>Password tidak ditampilkan</strong>Keluar melalui tombol di header saat akses panel selesai.</span></p>
+              </div>
+            </article>
+          </section>
+
+          <footer class="admin-footer" data-page="overview"><span>Battery Health Classification</span><span>Admin panel membaca data aktual dari server.</span></footer>
+          <footer class="admin-footer" data-page="activity" hidden><span>Battery Health Classification</span><span>Riwayat aktivitas disimpan di MySQL.</span></footer>
+          <footer class="admin-footer" data-page="guide" hidden><span>Battery Health Classification</span><span>Batas OOD mengikuti scaler model aktif.</span></footer>
+          <footer class="admin-footer" data-page="installations" hidden><span>Battery Health Classification</span><span>Kode instalasi tidak memakai IMEI, MAC address, atau hardware ID.</span></footer>
+          <footer class="admin-footer" data-page="account" hidden><span>Battery Health Classification</span><span>Gunakan tombol Keluar setelah selesai memakai panel.</span></footer>
+        </main>
+      </section>
+    </div>
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

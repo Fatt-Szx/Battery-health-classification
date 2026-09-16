@@ -1,0 +1,143 @@
+ALUR CARA KERJA WEBSITE
+Battery Health Classification
+
+1. TUJUAN SISTEM
+Website digunakan untuk mengklasifikasikan kondisi kesehatan baterai litium-ion
+berdasarkan empat parameter pengukuran: cycle, voltage, temperature, dan capacity.
+Model machine learning yang digunakan adalah Extreme Learning Machine (ELM).
+
+2. KOMPONEN UTAMA
+- index.html       : halaman beranda dan tombol untuk memulai prediksi.
+- about.html       : penjelasan parameter baterai dan kategori hasil prediksi.
+- workflow.html    : panduan alur penggunaan website.
+- predict.html     : form input dan tampilan hasil prediksi.
+- server.js        : server Express, file statis, validasi request, dan API prediksi.
+- predict.py       : jembatan inferensi Python untuk menjalankan model ELM.
+- elm_model.pkl    : bundle model, scaler, bobot, nama fitur, dan nama kelas.
+- style.css        : tampilan, layout, warna, dan responsivitas website.
+
+3. ALUR PENGGUNA
+
+Langkah 1 - Membuka website
+1. Pengguna menjalankan server Node.js.
+2. Browser mengakses alamat server, secara default http://127.0.0.1:5000.
+3. Express melayani file HTML, CSS, gambar, ikon, dan aset statis dari folder proyek.
+4. Halaman beranda menampilkan ringkasan sistem dan tombol "Mulai Prediksi".
+
+Langkah 2 - Melihat informasi (opsional)
+1. Menu "Tentang" menjelaskan cara memperoleh nilai cycle, voltage, temperature,
+   dan capacity.
+2. Menu "Cara Kerja" menampilkan lima tahap penggunaan sistem.
+
+Langkah 3 - Membuka form prediksi
+1. Pengguna memilih "Mulai Prediksi" atau membuka predict.html.
+2. Form menampilkan empat input wajib yang sama dengan fitur model di Colab:
+   - Cycle: jumlah siklus penggunaan baterai.
+   - Voltage (V): tegangan baterai saat pengukuran.
+   - Temperature (C): suhu baterai saat pengukuran.
+   - Capacity (Ah): kapasitas aktual baterai.
+3. Browser memeriksa field wajib dan pola angka sebelum mengirim form.
+4. Angka desimal dengan koma dikonversi menjadi format titik, misalnya 3,82 menjadi 3.82.
+5. Form menolak nilai yang bukan angka serta cycle atau capacity yang negatif.
+
+Langkah 4 - Mengirim permintaan prediksi
+1. JavaScript mencegah submit HTML biasa agar halaman tidak dimuat ulang.
+2. Browser membentuk JSON yang hanya berisi empat fitur model:
+   {"cycle": ..., "voltage": ..., "temperature": ..., "capacity": ...}
+3. JSON dikirim dengan method POST ke endpoint /api/predict.
+
+4. ALUR TEKNIS BACKEND
+
+1. server.js menerima POST /api/predict melalui Express.
+2. Middleware express.json membaca body JSON dengan batas ukuran 32 KB.
+3. Server memastikan body berupa object JSON, bukan array atau tipe lain.
+   Jika tidak valid, server mengembalikan HTTP 400.
+4. server.js menjalankan proses Python dengan perintah predict.py --stdin.
+5. Payload JSON diteruskan ke stdin proses Python.
+6. predict.py memuat elm_model.pkl saat modul pertama kali dijalankan.
+7. Metadata model dibaca:
+   - Fitur: cycle, voltage, temperature, capacity.
+   - Kelas: Degraded dan Healthy.
+   - Fungsi aktivasi hidden layer: sigmoid.
+8. Fungsi predict_one memeriksa seluruh fitur wajib.
+   Fitur yang hilang menghasilkan error validasi.
+9. Nilai fitur dikonversi menjadi angka float64. Nilai non-numerik menghasilkan
+   error validasi.
+10. Nilai fitur diskalakan menggunakan parameter scaler dari bundle model:
+    scaled = values * scale_ + min_.
+11. Hidden layer ELM dihitung menggunakan input_weights dan bias, kemudian
+    fungsi aktivasi sigmoid diterapkan.
+12. Skor keluaran dihitung menggunakan output_weights.
+13. Skor dikonversi menjadi class_id dengan aturan score > 0.5.
+14. Probabilitas kelas dihitung dengan sigmoid yang dipusatkan pada threshold
+    skor 0.5. Temperature dari bundle mengatur ketajaman probabilitas. Karena
+    titik 50% sama dengan batas kelas, probabilitas selalu konsisten dengan
+    kelas Healthy atau Degraded. Confidence tetap tersedia pada API, sedangkan
+    halaman menampilkan probabilitas kedua kelas.
+15. Python mengembalikan JSON:
+    {"class_id": ..., "class_name": ..., "score": ..., "confidence": ...,
+     "probabilities": {...}}
+16. server.js membaca stdout Python dan mem-parsing JSON.
+17. Jika proses berhasil, server mengirim hasil tersebut sebagai respons HTTP 200.
+18. Jika Python gagal atau output bukan JSON valid, server mengirim HTTP 500.
+
+5. ALUR MENAMPILKAN HASIL DI BROWSER
+
+1. JavaScript menerima respons dari /api/predict.
+2. Nama kelas ditampilkan sebagai kondisi baterai (Healthy atau Degraded).
+3. Probabilitas Healthy dan Degraded dari model ditampilkan dalam diagram dan legenda.
+4. Empat fitur yang menjadi dasar keputusan model ditampilkan pada panel hasil.
+5. Nilai input model ditampilkan kembali pada tabel ringkasan beserta satuannya.
+6. Warna status, ikon, dan keterangan disesuaikan dengan kelas hasil.
+7. Notifikasi singkat (toast) memberi tahu bahwa klasifikasi berhasil diperbarui.
+8. Jika respons error, pesan error ditampilkan melalui toast tanpa menghapus form.
+
+6. ENDPOINT KESEHATAN SERVER
+
+GET /api/health
+- Digunakan untuk memastikan server aktif.
+- Respons contoh:
+  {"status":"ok","framework":"express","model":"ELMClassifier"}
+
+7. ALUR RESET FORM
+
+1. Pengguna menekan tombol "Reset Form".
+2. Form dikembalikan ke nilai contoh awal.
+3. Panel hasil dikembalikan ke tampilan default yang tersedia di halaman.
+
+8. RINGKASAN ALUR
+
+Pengguna membuka website
+  -> memilih menu Prediksi
+  -> mengisi 4 fitur model (cycle, voltage, temperature, capacity)
+  -> browser memvalidasi dan mengirim JSON 4 fitur
+  -> Express menerima /api/predict
+  -> Node menjalankan predict.py
+  -> Python memuat model ELM dan menghitung skor
+  -> hasil JSON dikirim kembali
+  -> browser menampilkan kelas model, probabilitas kelas, dan ringkasan input.
+
+9. CARA MENJALANKAN
+
+1. Pastikan Node.js dan Python tersedia.
+2. Pastikan dependensi Python pada requirements.txt sudah terpasang.
+3. Pastikan elm_model.pkl dan predict.py berada di folder yang sama dengan server.js.
+4. Jalankan:
+   npm start
+5. Buka:
+   http://127.0.0.1:5000
+
+Catatan: klasifikasi yang dikembalikan model saat ini memiliki dua kelas,
+yaitu Degraded dan Healthy. Tampilan informasi dapat menyebut kategori lain,
+namun endpoint prediksi mengikuti metadata kelas yang tersimpan di elm_model.pkl.
+10. TUTORIAL RUNNING DARI AWAL - Jalankan npm install, python -m pip install -r requirements.txt, npm start, lalu buka http://127.0.0.1:5000.
+1. Buka PowerShell.
+2. Jalankan cd "C:\laragon\www\hafiz_wulan v2".
+3. Periksa node --version, npm --version, dan python --version.
+4. Jalankan npm install.
+5. Jalankan python -m pip install -r requirements.txt.
+6. Pastikan elm_model.pkl berada di samping predict.py.
+7. Jalankan npm start dan jangan tutup terminal.
+8. Buka http://127.0.0.1:5000 di browser.
+9. Uji /api/health, lalu isi form prediksi dan klik Prediksi Kondisi.
+10. Hentikan server dengan Ctrl + C.

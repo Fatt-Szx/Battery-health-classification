@@ -5,9 +5,11 @@
   "description": "Express server for the ELM battery health model",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node database/init.js && node server.js",
+    "db:init": "node database/init.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "mysql2": "^3.24.4"
   }
 }

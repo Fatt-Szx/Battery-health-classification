@@ -18,3 +18,5 @@ Thumbs.db
 .vscode/
 node_modules/
 __pycache__/
+.env
+__pycache__/
